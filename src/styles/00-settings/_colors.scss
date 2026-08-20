@@ -3,9 +3,11 @@
  */
 
 // palette
-$co-main-color: hsla(158, 100%, 33%, 1);
-$co-main-color-dark: hsla(158, 80%, 33%, 1);
-$co-accent-color: hsla(265, 55%, 58%, 1);
+$co-darker-green: #0d1f17; // dark palette - back background / light palette - font color
+$co-dark-green: #132a1f; // dark palette - background
+$co-green-white: #f7faf5; // dark palette - font color / light palette - background
+$co-light-green: #eaf3de; // light palette - back background
+$co-accent-color: #afa9ec; // accent color for each palette
 
 // palette neutral
 $co-white: hsla(158, 100%, 99%, 1);
