@@ -2,7 +2,6 @@
 layout: ../../layouts/Post.astro
 title: "Midnight Grove"
 date: March 25, 2026
-tags: ["vs code", "theme"]
 ---
 
 # I made my own VS Code theme (and you can try it)

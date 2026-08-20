@@ -9,6 +9,6 @@ const tils = Object.values(import.meta.glob('./*.md', { eager: true }));
 	<MainHeading title="TILs" />
 
 	<ul class="u-list-reset">
-		{tils.map((til: any) => <li class="u-mb2"><Card url={til.url} title={til.frontmatter.title} lastModified={til.frontmatter.date} tags={til.frontmatter.tags} /></li>)}
+		{tils.map((til: any) => <li class="u-mb2"><Card url={til.url} title={til.frontmatter.title} lastModified={til.frontmatter.date} /></li>)}
 	</ul>
 </Base>

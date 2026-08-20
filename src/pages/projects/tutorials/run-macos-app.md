@@ -2,7 +2,6 @@
 layout: ../../../layouts/Post.astro
 title: "How to open Frogodoro on macOS"
 date: April 27, 2026
-tags: ["macos", "app"]
 ---
 
 # How to open Frogodoro on macOS 🐸

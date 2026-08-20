@@ -2,7 +2,6 @@
 layout: ../../layouts/Post.astro
 title: "Frogodoro"
 date: March 19, 2026
-tags: ["desktop app", "electron"]
 ---
 
 # Meet Frogodoro 🐸

@@ -11,6 +11,6 @@ const projects = Object.values(import.meta.glob('../projects/*.md', { eager: tru
 	<MainHeading title="Stuff I've built" />
 
 	<ul class="u-list-reset o-grid__2-cols">
-		{projects.map((project: any) => <li class="u-mb2"><Card url={project.url} title={project.frontmatter.title} lastModified={project.frontmatter.date} tags={project.frontmatter.tags} /></li>)}
+		{projects.map((project: any) => <li class="u-mb2"><Card url={project.url} title={project.frontmatter.title} lastModified={project.frontmatter.date} /></li>)}
 	</ul>
 </Base>
