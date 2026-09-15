@@ -5,8 +5,8 @@
 @use "colors" as colors;
 
 html {
-	--color-main: #{colors.$co-light-green};
-	--color-background: #{colors.$co-green-white};
-	--color-text: #{colors.$co-darker-green};
+	--color-main: #{colors.$co-darker-green};
+	--color-background: #{colors.$co-dark-green};
+	--color-text: #{colors.$co-green-white};
 	--color-accent: #{colors.$co-accent-color};
 }

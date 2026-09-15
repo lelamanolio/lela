@@ -2,12 +2,12 @@
  * MAIN CONTENT
  */
 
-.o-main {
-	display: flex;
-	flex-direction: column;
+@use "../00-settings/spacing" as spacing;
 
-	main {
-		flex-grow: 1;
-		width: 100%;
-	}
+.o-main {
+	display: grid;
+	padding: spacing.$space-s;
+	padding-bottom: 0;
+	grid-template-columns: 280px 1fr;
+	gap: spacing.$space-s;
 }

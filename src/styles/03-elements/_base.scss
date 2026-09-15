@@ -11,12 +11,6 @@ html {
 	color: var(--color-text);
 }
 
-html.dark {
-	--color-main: #{settings.$co-darker-green};
-	--color-background: #{settings.$co-dark-green};
-	--color-text: #{settings.$co-green-white};
-}
-
 body {
 	margin: 0;
 	padding: 0;

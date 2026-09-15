@@ -1,34 +1,27 @@
 @use "../01-tools/_tools" as tools;
+@use "../00-settings/_spacing" as spacing;
 
 .c-header {
-	display: flex;
-	width: 100%;
+	width: 300px;
+	background-color: var(--color-background);
+	border-radius: spacing.$space-xs;
+	padding: spacing.$space-s;
+}
 
-	@include tools.for-small-desktop-up {
-		margin-block: 2em;
-	}
+.c-header__top {
 }
 
 .c-header__logo {
-	color: var(--color-main);
-	border-bottom: 0;
-	box-shadow: none;
+	font-style: italic;
+}
 
-	&:hover,
-	&:focus {
-		box-shadow: none;
-		color: var(--color-main-dark);
+.c-header__actions {
+}
+
+.c-header__hide {
+	@include tools.button-reset;
+
+	svg {
+		width: spacing.$space-m;
 	}
-}
-
-.c-header__svg {
-	width: 8em;
-}
-
-.c-header__nav {
-	flex-grow: 1;
-	justify-content: end;
-	align-items: center;
-	display: flex;
-	gap: 1em;
 }

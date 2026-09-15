@@ -1,0 +1,35 @@
+@use "../01-tools/_tools" as tools;
+@use "../00-settings/_spacing" as spacing;
+
+.c-accordion {
+	@include tools.list-reset;
+}
+
+.c-accordion__item {
+	padding: spacing.$space-xxs;
+	line-height: 1;
+	transition:
+		color 0.1s linear,
+		background-color 0.1s linear;
+
+	// if there's a link inside the accordion
+	// reset to default
+	a {
+		box-shadow: none;
+		border: 0;
+		transition: none;
+	}
+
+	&:hover {
+		background-color: var(--color-accent);
+		color: var(--color-background);
+
+		svg {
+			color: var(--color-background);
+		}
+	}
+
+	.svg {
+		color: var(--color-text);
+	}
+}
