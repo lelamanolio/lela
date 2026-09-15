@@ -3,9 +3,15 @@
  */
 
 @use "../01-tools/_tools" as tools;
+@use "../00-settings/_spacing" as spacing;
 
 .o-container {
 	display: flex;
 	flex-direction: column;
 	padding: 1em;
+	background-color: var(--color-background);
+	border-radius: spacing.$space-xs;
+
+	min-height: 0;
+	overflow-y: auto;
 }

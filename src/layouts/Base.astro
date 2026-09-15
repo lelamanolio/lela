@@ -33,8 +33,11 @@ import Footer from '../components/Footer.astro';
 	<Header />
 
 	<main class="o-container">
-		<slot />
-		<Footer />
+		<div>
+			<slot />
+		</div>
 	</main>
+
+	<Footer />
 </body>
 </html>

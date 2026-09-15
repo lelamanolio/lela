@@ -2,7 +2,6 @@
 @use "../00-settings/_spacing" as spacing;
 
 .c-header {
-	width: 300px;
 	background-color: var(--color-background);
 	border-radius: spacing.$space-xs;
 	padding: spacing.$space-s;
