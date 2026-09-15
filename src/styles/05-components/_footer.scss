@@ -1,13 +1,12 @@
 @use "../01-tools/_tools" as tools;
+@use "../00-settings/_typography" as typography;
+@use "../00-settings/_spacing" as spacing;
 
 .c-footer {
 	margin-top: auto;
 	width: 100%;
 	text-align: center;
-	padding-block: 1em 6em;
+	padding-bottom: spacing.$space-xs;
 	grid-column: 1 / -1;
-
-	@include tools.for-small-desktop-up {
-		padding-block: 1em 0.7em;
-	}
+	font-size: typography.$font-size-xs;
 }
