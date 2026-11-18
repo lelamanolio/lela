@@ -7,7 +7,9 @@
 html {
 	--color-main: #{colors.$co-darker-green};
 	--color-background: #{colors.$co-dark-green};
+	--color-side-background: #{colors.$co-lighter-dark-green};
 	--color-text: #{colors.$co-green-white};
 	--color-accent: #{colors.$co-accent-color};
 	--color-light: #{colors.$co-light-green};
+	--color-border: #{colors.$co-light-green-01};
 }

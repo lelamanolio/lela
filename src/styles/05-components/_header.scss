@@ -1,26 +1,71 @@
 @use "../01-tools/_tools" as tools;
 @use "../00-settings/_spacing" as spacing;
+@use "../00-settings/_typography" as typography;
 
 .c-header {
 	background-color: var(--color-background);
 	border-radius: spacing.$space-xs;
+	display: flex;
+	border: 1px solid var(--color-border);
+}
+
+.c-header--collapsed {
+	width: 55px;
+}
+
+.c-header__nav {
+	ul {
+		@include tools.list-reset;
+	}
+}
+
+.c-header__nav--main {
+	width: 55px;
+	padding-block: spacing.$space-s;
+}
+
+.c-header__item {
+	margin-inline: spacing.$space-xs;
+	padding: spacing.$space-xs;
+	border-radius: spacing.$space-xs;
+	cursor: pointer;
+
+	& + & {
+		margin-top: spacing.$space-xs;
+	}
+
+	svg {
+		width: typography.$font-size-xxl;
+		margin: 0 auto;
+	}
+
+	&:hover {
+		background-color: var(--color-side-background);
+	}
+}
+
+.c-header__item--active {
+	background-color: var(--color-side-background);
+}
+
+.c-header__container {
+	flex-grow: 1;
+}
+
+.c-header__content {
+	height: 100%;
+	background-color: var(--color-side-background);
 	padding: spacing.$space-s;
+	border-top-right-radius: spacing.$space-xs;
+	border-bottom-right-radius: spacing.$space-xs;
+	border-left: 1px solid var(--color-border);
 }
 
 .c-header__top {
-}
-
-.c-header__logo {
 	font-style: italic;
-}
-
-.c-header__actions {
-}
-
-.c-header__hide {
-	@include tools.button-reset;
-
-	svg {
-		width: spacing.$space-m;
-	}
+	color: var(--color-light);
+	font-weight: bold;
+	font-size: typography.$font-size-s;
+	margin-bottom: spacing.$space-xs;
+	display: inline-flex;
 }

@@ -5,12 +5,19 @@
 	@include tools.list-reset;
 }
 
+.c-accordion.c-accordion--sub {
+	padding-left: spacing.$space-xs;
+}
+
 .c-accordion__item {
 	padding: spacing.$space-xxs;
 	line-height: 1;
 	transition:
 		color 0.1s linear,
 		background-color 0.1s linear;
+	display: flex;
+	align-items: center;
+	gap: spacing.$space-xs;
 
 	// if there's a link inside the accordion
 	// reset to default
@@ -18,6 +25,10 @@
 		box-shadow: none;
 		border: 0;
 		transition: none;
+		display: flex;
+		align-items: center;
+		gap: spacing.$space-xs;
+		width: 100%;
 	}
 
 	&:hover {
@@ -29,7 +40,35 @@
 		}
 	}
 
-	.svg {
+	svg {
 		color: var(--color-text);
+		width: spacing.$space-s;
 	}
+}
+
+.c-accordion__item--active {
+	background-color: var(--color-accent);
+
+	a {
+		color: var(--color-background);
+	}
+
+	svg {
+		color: var(--color-background);
+	}
+}
+
+.c-accordion__chevron {
+	transform: rotate(-90deg);
+
+	.c-accordion__item--open & {
+		transform: rotate(0);
+	}
+}
+
+.c-accordion__item--group {
+	flex-wrap: wrap;
+	display: flex;
+	align-items: center;
+	gap: spacing.$space-xs;
 }

@@ -3,11 +3,14 @@
  */
 
 // palette
-$co-darker-green: #0d1f17;
-$co-dark-green: #132a1f;
-$co-green-white: #f7faf5;
-$co-light-green: #eaf3de;
-$co-accent-color: #afa9ec;
+$co-darker-green: hsla(153.33, 40.91%, 8.63%, 1);
+$co-dark-green: hsla(151.3, 37.7%, 11.96%, 1);
+$co-lighter-dark-green: hsla(152.14, 37.84%, 14.51%, 1);
+$co-green-white: hsla(96, 33.33%, 97.06%, 1);
+$co-light-green: hsla(85.71, 46.67%, 91.18%, 1);
+$co-accent-color: hsla(245.37, 63.81%, 79.41%, 1);
+
+$co-light-green-01: hsla(85.71, 46.67%, 91.18%, 0.1);
 
 // palette neutral
 $co-white: hsla(158, 100%, 99%, 1);
