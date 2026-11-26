@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, watch } from "vue";
 
 defineProps({
 	projects: {
@@ -11,6 +11,12 @@ defineProps({
 const navigation = ref("home");
 const isCollapsed = ref(false);
 const isProjectsOpen = ref(false);
+const isLanguages = ref(true);
+const isFrameworks = ref(false);
+const isLibraries = ref(false);
+const isStyling = ref(false);
+const isDevTools = ref(false);
+const isDesign = ref(false);
 const currentPath = ref("");
 
 onMounted(() => {
@@ -26,6 +32,30 @@ const toggleProjects = () => {
 	isProjectsOpen.value = !isProjectsOpen.value;
 };
 
+const toggleLanguages = () => {
+	isLanguages.value = !isLanguages.value;
+};
+
+const toggleFrameworks = () => {
+	isFrameworks.value = !isFrameworks.value;
+};
+
+const toggleLibraries = () => {
+	isLibraries.value = !isLibraries.value;
+};
+
+const toggleStyling = () => {
+	isStyling.value = !isStyling.value;
+};
+
+const toggleDevTools = () => {
+	isDevTools.value = !isDevTools.value;
+};
+
+const toggleDesign = () => {
+	isDesign.value = !isDesign.value;
+};
+
 const toggleNav = (view) => {
 	if (view === navigation.value) {
 		isCollapsed.value = !isCollapsed.value;
@@ -34,6 +64,10 @@ const toggleNav = (view) => {
 		isCollapsed.value = false;
 	}
 };
+
+watch(isCollapsed, (collapsed) => {
+	document.body.classList.toggle("o-main--collapsed", collapsed);
+});
 </script>
 
 <template>
@@ -64,22 +98,42 @@ const toggleNav = (view) => {
 				</li>
 				<li
 					class="c-header__item"
-					:class="{ 'c-header__item--active': navigation === 'search' }"
-					@click="toggleNav('search')"
+					:class="{ 'c-header__item--active': navigation === 'tech' }"
+					@click="toggleNav('tech')"
 				>
 					<svg
 						xmlns="http://www.w3.org/2000/svg"
 						fill="none"
-						viewBox="0 0 24 25"
+						viewBox="0 0 25 24"
 					>
 						<path
 							fill="currentColor"
 							fill-rule="evenodd"
-							d="M11.25 2.75C6.142 2.75 2 6.89 2 11.998s4.142 9.248 9.25 9.248a9.2 9.2 0 0 0 5.987-2.198l3.481 3.48a.75.75 0 1 0 1.06-1.06l-3.48-3.48a9.2 9.2 0 0 0 2.202-5.99c0-5.108-4.142-9.248-9.25-9.248M3.5 11.998a7.75 7.75 0 0 1 7.75-7.748 7.749 7.749 0 1 1 0 15.496 7.75 7.75 0 0 1-7.75-7.748"
+							d="M5.604 3.25a2.25 2.25 0 0 0-2.25 2.25V9a2.25 2.25 0 0 0 2.25 2.25h3.5A2.25 2.25 0 0 0 11.354 9V5.5a2.25 2.25 0 0 0-2.25-2.25zm-.75 2.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75V9a.75.75 0 0 1-.75.75h-3.5a.75.75 0 0 1-.75-.75zM5.604 12.75A2.25 2.25 0 0 0 3.354 15v3.5a2.25 2.25 0 0 0 2.25 2.25h3.5a2.25 2.25 0 0 0 2.25-2.25V15a2.25 2.25 0 0 0-2.25-2.25zM4.854 15a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-.75.75h-3.5a.75.75 0 0 1-.75-.75zM12.854 5.5a2.25 2.25 0 0 1 2.25-2.25h3.5a2.25 2.25 0 0 1 2.25 2.25V9a2.25 2.25 0 0 1-2.25 2.25h-3.5A2.25 2.25 0 0 1 12.854 9zm2.25-.75a.75.75 0 0 0-.75.75V9c0 .414.335.75.75.75h3.5a.75.75 0 0 0 .75-.75V5.5a.75.75 0 0 0-.75-.75zM15.104 12.75a2.25 2.25 0 0 0-2.25 2.25v3.5a2.25 2.25 0 0 0 2.25 2.25h3.5a2.25 2.25 0 0 0 2.25-2.25V15a2.25 2.25 0 0 0-2.25-2.25zm-.75 2.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-.75.75h-3.5a.75.75 0 0 1-.75-.75z"
 							clip-rule="evenodd"
 						/>
 					</svg>
 				</li>
+				<li
+					class="c-header__item"
+					:class="{ 'c-header__item--active': navigation === 'work' }"
+					@click="toggleNav('work')"
+				>
+					<svg
+						xmlns="http://www.w3.org/2000/svg"
+						fill="none"
+						viewBox="0 0 24 24"
+					>
+						<path
+							fill="currentColor"
+							fill-rule="evenodd"
+							d="M6.247 3.25a2.25 2.25 0 0 0-2.25 2.25v8.174q-.196.267-.308.59l-1.212 3.5a2.25 2.25 0 0 0 2.126 2.986H19.39a2.25 2.25 0 0 0 2.126-2.986l-1.211-3.5a2.3 2.3 0 0 0-.308-.59V5.5a2.25 2.25 0 0 0-2.25-2.25zm11.932 11H5.815a.75.75 0 0 0-.709.505l-1.211 3.5a.75.75 0 0 0 .708.995H19.39a.75.75 0 0 0 .709-.995l-1.212-3.5a.75.75 0 0 0-.708-.505m.318-1.5V5.5a.75.75 0 0 0-.75-.75h-11.5a.75.75 0 0 0-.75.75v7.25z"
+							clip-rule="evenodd"
+						/>
+					</svg>
+				</li>
+			</ul>
+			<ul class="c-header__list">
 				<li
 					class="c-header__item"
 					:class="{ 'c-header__item--active': navigation === 'social' }"
@@ -109,8 +163,11 @@ const toggleNav = (view) => {
 		<div class="c-header__container">
 			<div class="c-header__content">
 				<template v-if="navigation === 'home'">
-					<span class="c-header__top">lela.codes: explorer</span>
-					<nav class="c-header__nav">
+					<div class="c-header__top">
+						<span class="c-header__logo">lela.codes</span>
+						<span class="c-header__category">explorer</span>
+					</div>
+					<nav class="c-header__nav c-header__nav--content">
 						<ul class="c-accordion">
 							<li
 								class="c-accordion__item"
@@ -181,7 +238,9 @@ const toggleNav = (view) => {
 							<ul class="c-accordion c-accordion--sub" v-show="isProjectsOpen">
 								<li
 									class="c-accordion__item"
-									:class="{ 'c-accordion__item--active': isActive(project.url) }"
+									:class="{
+										'c-accordion__item--active': isActive(project.url),
+									}"
 									v-for="project in projects"
 									:key="project.url"
 								>
@@ -193,13 +252,7 @@ const toggleNav = (view) => {
 										>
 											<path
 												fill="currentColor"
-												d="M9.5 9.5a3 3 0 0 1 3-3 .75.75 0 0 0 0-1.5A4.5 4.5 0 0 0 8 9.5a.75.75 0 0 0 1.5 0"
-											/>
-											<path
-												fill="currentColor"
-												fill-rule="evenodd"
-												d="M7.26 14.866c1.009.985 1.757 2.048 1.803 3.18v1.704a2.25 2.25 0 0 0 2.25 2.25h2.372a2.25 2.25 0 0 0 2.25-2.25v-1.596c0-1.172.764-2.272 1.805-3.288a7.5 7.5 0 1 0-10.48 0M12.5 3.5a6 6 0 0 0-4.192 10.293c.741.724 1.512 1.633 1.933 2.707h4.518c.421-1.074 1.192-1.984 1.933-2.707A6 6 0 0 0 12.5 3.5m-1.935 14.655-.002.058v1.537c0 .414.335.75.75.75h2.372a.75.75 0 0 0 .75-.75V18h-3.873v.017z"
-												clip-rule="evenodd"
+												d="M10.079 7.53a.75.75 0 0 0-1.06-1.06l-5 5a.75.75 0 0 0 0 1.06l5 5a.75.75 0 1 0 1.06-1.06L5.609 12zM15.019 7.53a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 0 1-1.06-1.06l4.47-4.47z"
 											/>
 										</svg>
 										{{ project.title }}
@@ -209,12 +262,445 @@ const toggleNav = (view) => {
 						</ul>
 					</nav>
 				</template>
-				<template v-if="navigation === 'search'">
-					<span class="c-header__top">lela.codes: search</span>
+
+				<template v-if="navigation === 'tech'">
+					<div class="c-header__top">
+						<span class="c-header__logo">lela.codes</span>
+						<span class="c-header__category">tech stack</span>
+					</div>
+					<nav class="c-header__nav c-header__nav--content">
+						<ul class="c-accordion">
+							<li
+								class="c-accordion__item c-accordion__item--group"
+								:class="{ 'c-accordion__item--open': isLanguages }"
+								@click="toggleLanguages"
+							>
+								<svg
+									class="c-accordion__chevron"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 25 24"
+								>
+									<path
+										fill="currentColor"
+										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
+									/>
+								</svg>
+								Languages
+							</li>
+							<ul class="c-accordion c-accordion--sub" v-show="isLanguages">
+								<li class="c-accordion__item">
+									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 630 630">
+										<path fill="#f7df1e" d="M0 0h630v630H0z" />
+										<path
+											d="M423.2 492.19c12.69 20.72 29.2 35.95 58.4 35.95 24.53 0 40.2-12.26 40.2-29.2 0-20.3-16.1-27.49-43.1-39.3l-14.8-6.35c-42.72-18.2-71.1-41-71.1-89.2 0-44.4 33.83-78.2 86.7-78.2 37.64 0 64.7 13.1 84.2 47.4l-46.1 29.6c-10.15-18.2-21.1-25.37-38.1-25.37-17.34 0-28.33 11-28.33 25.37 0 17.76 11 24.95 36.4 35.95l14.8 6.34c50.3 21.57 78.7 43.56 78.7 93 0 53.3-41.87 82.5-98.1 82.5-54.98 0-90.5-26.2-107.88-60.54zm-209.13 5.13c9.3 16.5 17.76 30.45 38.1 30.45 19.45 0 31.72-7.61 31.72-37.2v-201.3h59.2v202.1c0 61.3-35.94 89.2-88.4 89.2-47.4 0-74.85-24.53-88.81-54.075z"
+										/>
+									</svg>
+									JavaScript
+								</li>
+								<li class="c-accordion__item">
+									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+										<title>HTML5 Logo</title>
+										<path
+											d="M108.4 0h23v22.8h21.2V0h23v69h-23V46h-21v23h-23.2M206 23h-20.3V0h63.7v23H229v46h-23m53.5-69h24.1l14.8 24.3L313.2 0h24.1v69h-23V34.8l-16.1 24.8-16.1-24.8V69h-22.6m89.2-69h23v46.2h32.6V69h-55.6"
+										/>
+										<path
+											fill="#e44d26"
+											d="m107.6 471-33-370.4h362.8l-33 370.2L255.7 512"
+										/>
+										<path fill="#f16529" d="M256 480.5V131h148.3L376 447" />
+										<path
+											fill="#ebebeb"
+											d="M142 176.3h114v45.4h-64.2l4.2 46.5h60v45.3H154.4m2 22.8H202l3.2 36.3 50.8 13.6v47.4l-93.2-26"
+										/>
+										<path
+											fill="#fff"
+											d="M369.6 176.3H255.8v45.4h109.6m-4.1 46.5H255.8v45.4h56l-5.3 59-50.7 13.6v47.2l93-25.8"
+										/>
+									</svg>
+									HTML5
+								</li>
+								<li class="c-accordion__item">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										aria-labelledby="css-logo-title css-logo-description"
+										viewBox="0 0 1000 1000"
+									>
+										<title>CSS Logo</title>
+										<desc>
+											A purple square with rounded corners and the letters CSS
+											inside in white
+										</desc>
+										<path
+											fill="#639"
+											d="M0 0h840a160 160 0 0 1 160 160v680a160 160 0 0 1-160 160H160A160 160 0 0 1 0 840z"
+										/>
+										<path
+											fill="#fff"
+											d="M358.1 920c-64.23-.06-103.86-36.23-103.1-102.79V648.82c0-33.74 9.88-59.4 29.64-76.96 35.49-34.19 117.83-36.27 152.59.52 21.42 18.89 29.5 57.48 27.58 93.49h-73.72c.56-14.15-.19-35.58-8.51-43.65-10.81-14.63-39.36-12.91-46.91 2.32-4.64 8.26-6.96 20.49-6.96 36.67v146.18c0 30.65 10.65 46.15 31.96 46.49 9.96 0 17.53-3.62 22.68-10.85 7.19-8.58 8.31-27.58 7.73-41.32h73.72c5.04 70.07-36.32 119.16-106.71 118.29Zm234.04 0c-71.17.98-103.01-49.66-101.04-118.29h69.59c-1.93 29.92 8.35 57.17 32.99 55.27 10.99 0 18.73-3.44 23.2-10.33 8.5-12.59 10.09-48.95-2.06-63.02-8.49-13.55-39.03-25.51-55.16-33.57-23.03-11.02-39.61-24.1-49.75-39.26-22.87-33.64-20.75-107.48 11.34-137.4 31.18-36.92 112.61-38.62 143.82-.77 19.25 19.51 27.66 57.9 26.03 93.23h-67.02c.57-14.52-.8-37.95-6.44-46.49-3.95-7.23-11.43-10.85-22.42-10.85-19.59 0-29.38 11.71-29.38 35.12.21 24.86 9.9 35.06 32.48 45.45 29.24 11.36 66.42 30.76 79.9 54.24 40.2 71.54 12.62 180.82-86.09 176.65Zm224.76 0c-71.17.98-103.01-49.66-101.04-118.29h69.59c-1.93 29.92 8.35 57.17 32.99 55.27 10.99 0 18.73-3.44 23.2-10.33 8.5-12.59 10.09-48.95-2.06-63.02-8.49-13.55-39.03-25.51-55.16-33.57-23.03-11.02-39.61-24.1-49.75-39.26-22.87-33.64-20.75-107.48 11.34-137.4 31.18-36.92 112.61-38.62 143.82-.77 19.25 19.51 27.66 57.9 26.03 93.23h-67.02c.57-14.52-.8-37.95-6.44-46.49-3.95-7.23-11.43-10.85-22.42-10.85-19.59 0-29.38 11.71-29.38 35.12.21 24.86 9.9 35.06 32.48 45.45 29.24 11.36 66.42 30.76 79.9 54.24 40.2 71.54 12.62 180.82-86.09 176.65Z"
+										/>
+									</svg>
+									CSS
+								</li>
+							</ul>
+							<li
+								class="c-accordion__item c-accordion__item--group"
+								:class="{ 'c-accordion__item--open': isFrameworks }"
+								@click="toggleFrameworks"
+							>
+								<svg
+									class="c-accordion__chevron"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 25 24"
+								>
+									<path
+										fill="currentColor"
+										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
+									/>
+								</svg>
+								Frameworks
+							</li>
+							<ul class="c-accordion c-accordion--sub" v-show="isFrameworks">
+								<li class="c-accordion__item">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 261.76 226.69"
+									>
+										<path
+											fill="#41b883"
+											d="m161.096.001-30.224 52.35L100.647.002H-.005L130.872 226.69 261.749 0z"
+										/>
+										<path
+											fill="#34495e"
+											d="m161.096.001-30.224 52.35L100.647.002H52.346l78.526 136.01L209.398.001z"
+										/>
+									</svg>
+									Vue.js
+								</li>
+								<li class="c-accordion__item">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 261.76 226.69"
+									>
+										<path
+											fill="#41b883"
+											d="m161.096.001-30.224 52.35L100.647.002H-.005L130.872 226.69 261.749 0z"
+										/>
+										<path
+											fill="#34495e"
+											d="m161.096.001-30.224 52.35L100.647.002H52.346l78.526 136.01L209.398.001z"
+										/>
+									</svg>
+									Astro
+								</li>
+							</ul>
+							<li
+								class="c-accordion__item c-accordion__item--group"
+								:class="{ 'c-accordion__item--open': isLibraries }"
+								@click="toggleLibraries"
+							>
+								<svg
+									class="c-accordion__chevron"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 25 24"
+								>
+									<path
+										fill="currentColor"
+										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
+									/>
+								</svg>
+								Libraries
+							</li>
+							<ul class="c-accordion c-accordion--sub" v-show="isLibraries">
+								<li class="c-accordion__item">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 261.76 226.69"
+									>
+										<path
+											fill="#41b883"
+											d="m161.096.001-30.224 52.35L100.647.002H-.005L130.872 226.69 261.749 0z"
+										/>
+										<path
+											fill="#34495e"
+											d="m161.096.001-30.224 52.35L100.647.002H52.346l78.526 136.01L209.398.001z"
+										/>
+									</svg>
+									Pinia
+								</li>
+								<li class="c-accordion__item">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 261.76 226.69"
+									>
+										<path
+											fill="#41b883"
+											d="m161.096.001-30.224 52.35L100.647.002H-.005L130.872 226.69 261.749 0z"
+										/>
+										<path
+											fill="#34495e"
+											d="m161.096.001-30.224 52.35L100.647.002H52.346l78.526 136.01L209.398.001z"
+										/>
+									</svg>
+									Vue Router
+								</li>
+								<li class="c-accordion__item">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 261.76 226.69"
+									>
+										<path
+											fill="#41b883"
+											d="m161.096.001-30.224 52.35L100.647.002H-.005L130.872 226.69 261.749 0z"
+										/>
+										<path
+											fill="#34495e"
+											d="m161.096.001-30.224 52.35L100.647.002H52.346l78.526 136.01L209.398.001z"
+										/>
+									</svg>
+									VueUse
+								</li>
+								<li class="c-accordion__item">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 261.76 226.69"
+									>
+										<path
+											fill="#41b883"
+											d="m161.096.001-30.224 52.35L100.647.002H-.005L130.872 226.69 261.749 0z"
+										/>
+										<path
+											fill="#34495e"
+											d="m161.096.001-30.224 52.35L100.647.002H52.346l78.526 136.01L209.398.001z"
+										/>
+									</svg>
+									Axios
+								</li>
+							</ul>
+							<li
+								class="c-accordion__item c-accordion__item--group"
+								:class="{ 'c-accordion__item--open': isStyling }"
+								@click="toggleStyling"
+							>
+								<svg
+									class="c-accordion__chevron"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 25 24"
+								>
+									<path
+										fill="currentColor"
+										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
+									/>
+								</svg>
+								Styling
+							</li>
+							<ul class="c-accordion c-accordion--sub" v-show="isStyling">
+								<li class="c-accordion__item">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 261.76 226.69"
+									>
+										<path
+											fill="#41b883"
+											d="m161.096.001-30.224 52.35L100.647.002H-.005L130.872 226.69 261.749 0z"
+										/>
+										<path
+											fill="#34495e"
+											d="m161.096.001-30.224 52.35L100.647.002H52.346l78.526 136.01L209.398.001z"
+										/>
+									</svg>
+									Sass / SCSS
+								</li>
+								<li class="c-accordion__item">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 261.76 226.69"
+									>
+										<path
+											fill="#41b883"
+											d="m161.096.001-30.224 52.35L100.647.002H-.005L130.872 226.69 261.749 0z"
+										/>
+										<path
+											fill="#34495e"
+											d="m161.096.001-30.224 52.35L100.647.002H52.346l78.526 136.01L209.398.001z"
+										/>
+									</svg>
+									Bootstrap
+								</li>
+							</ul>
+							<li
+								class="c-accordion__item c-accordion__item--group"
+								:class="{ 'c-accordion__item--open': isDevTools }"
+								@click="toggleDevTools"
+							>
+								<svg
+									class="c-accordion__chevron"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 25 24"
+								>
+									<path
+										fill="currentColor"
+										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
+									/>
+								</svg>
+								Dev tools
+							</li>
+							<ul class="c-accordion c-accordion--sub" v-show="isDevTools">
+								<li class="c-accordion__item">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 261.76 226.69"
+									>
+										<path
+											fill="#41b883"
+											d="m161.096.001-30.224 52.35L100.647.002H-.005L130.872 226.69 261.749 0z"
+										/>
+										<path
+											fill="#34495e"
+											d="m161.096.001-30.224 52.35L100.647.002H52.346l78.526 136.01L209.398.001z"
+										/>
+									</svg>
+									VS Code
+								</li>
+								<li class="c-accordion__item">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 261.76 226.69"
+									>
+										<path
+											fill="#41b883"
+											d="m161.096.001-30.224 52.35L100.647.002H-.005L130.872 226.69 261.749 0z"
+										/>
+										<path
+											fill="#34495e"
+											d="m161.096.001-30.224 52.35L100.647.002H52.346l78.526 136.01L209.398.001z"
+										/>
+									</svg>
+									Git
+								</li>
+								<li class="c-accordion__item">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 261.76 226.69"
+									>
+										<path
+											fill="#41b883"
+											d="m161.096.001-30.224 52.35L100.647.002H-.005L130.872 226.69 261.749 0z"
+										/>
+										<path
+											fill="#34495e"
+											d="m161.096.001-30.224 52.35L100.647.002H52.346l78.526 136.01L209.398.001z"
+										/>
+									</svg>
+									npm
+								</li>
+								<li class="c-accordion__item">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 261.76 226.69"
+									>
+										<path
+											fill="#41b883"
+											d="m161.096.001-30.224 52.35L100.647.002H-.005L130.872 226.69 261.749 0z"
+										/>
+										<path
+											fill="#34495e"
+											d="m161.096.001-30.224 52.35L100.647.002H52.346l78.526 136.01L209.398.001z"
+										/>
+									</svg>
+									Bitbucket
+								</li>
+								<li class="c-accordion__item">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 261.76 226.69"
+									>
+										<path
+											fill="#41b883"
+											d="m161.096.001-30.224 52.35L100.647.002H-.005L130.872 226.69 261.749 0z"
+										/>
+										<path
+											fill="#34495e"
+											d="m161.096.001-30.224 52.35L100.647.002H52.346l78.526 136.01L209.398.001z"
+										/>
+									</svg>
+									GitHub
+								</li>
+							</ul>
+							<li
+								class="c-accordion__item c-accordion__item--group"
+								:class="{ 'c-accordion__item--open': isDesign }"
+								@click="toggleDesign"
+							>
+								<svg
+									class="c-accordion__chevron"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 25 24"
+								>
+									<path
+										fill="currentColor"
+										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
+									/>
+								</svg>
+								Design
+							</li>
+							<ul class="c-accordion c-accordion--sub" v-show="isDesign">
+								<li class="c-accordion__item">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 261.76 226.69"
+									>
+										<path
+											fill="#41b883"
+											d="m161.096.001-30.224 52.35L100.647.002H-.005L130.872 226.69 261.749 0z"
+										/>
+										<path
+											fill="#34495e"
+											d="m161.096.001-30.224 52.35L100.647.002H52.346l78.526 136.01L209.398.001z"
+										/>
+									</svg>
+									Figma
+								</li>
+								<li class="c-accordion__item">
+									<svg
+										xmlns="http://www.w3.org/2000/svg"
+										viewBox="0 0 261.76 226.69"
+									>
+										<path
+											fill="#41b883"
+											d="m161.096.001-30.224 52.35L100.647.002H-.005L130.872 226.69 261.749 0z"
+										/>
+										<path
+											fill="#34495e"
+											d="m161.096.001-30.224 52.35L100.647.002H52.346l78.526 136.01L209.398.001z"
+										/>
+									</svg>
+									Proreate
+								</li>
+							</ul>
+						</ul>
+					</nav>
 				</template>
+
+				<template v-if="navigation === 'work'">
+					<div class="c-header__top">
+						<span class="c-header__logo">lela.codes</span>
+						<span class="c-header__category">work experience</span>
+					</div>
+					<nav class="c-header__nav c-header__nav--content">ciao</nav>
+				</template>
+
 				<template v-if="navigation === 'social'">
-					<span class="c-header__top">lela.codes: socials</span>
-					<nav class="c-header__nav">
+					<div class="c-header__top">
+						<span class="c-header__logo">lela.codes</span>
+						<span class="c-header__category">socials</span>
+					</div>
+					<nav class="c-header__nav c-header__nav--content">
 						<ul class="c-accordion">
 							<li class="c-accordion__item">
 								<a target="_blank" href="https://github.com/lelamanolio">

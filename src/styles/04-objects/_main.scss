@@ -12,3 +12,7 @@
 	gap: spacing.$space-s;
 	grid-template-rows: minmax(0, 1fr) 29px;
 }
+
+.o-main--collapsed {
+	grid-template-columns: auto 1fr;
+}
