@@ -19,6 +19,8 @@
 	align-items: center;
 	gap: spacing.$space-xs;
 	border-radius: spacing.$space-xxs;
+	cursor: pointer;
+	user-select: none;
 
 	// if there's a link inside the accordion
 	// reset to default
@@ -36,6 +38,11 @@
 		background-color: var(--color-background);
 		color: var(--color-text);
 
+		.c-accordion--tech .c-accordion--sub & {
+			background-color: transparent;
+			cursor: text;
+		}
+
 		a {
 			color: var(--color-text);
 		}
@@ -48,6 +55,11 @@
 	svg {
 		color: var(--color-text);
 		width: spacing.$space-s;
+
+		.c-accordion--tech & {
+			width: spacing.$space-m;
+			max-height: spacing.$space-m;
+		}
 	}
 }
 
