@@ -9,4 +9,10 @@
 	padding-bottom: spacing.$space-xs;
 	grid-column: 1 / -1;
 	font-size: typography.$font-size-xs;
+	display: flex;
+	justify-content: space-between;
+
+	p {
+		margin: 0;
+	}
 }
