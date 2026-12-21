@@ -24,10 +24,10 @@
 // h1
 .h1,
 %font-h1 {
-	font-size: 3em;
+	font-size: 2rem;
 
 	@include tools.for-small-desktop-up {
-		font-size: 3.3em;
+		font-size: 2.5rem;
 	}
 }
 
@@ -38,10 +38,10 @@ h1 {
 // h2
 .h2,
 %font-h2 {
-	font-size: 2em;
+	font-size: 1.5rem;
 
 	@include tools.for-small-desktop-up {
-		font-size: 2.2em;
+		font-size: 1.875rem;
 	}
 }
 
@@ -52,10 +52,10 @@ h2 {
 // h3
 .h3,
 %font-h3 {
-	font-size: 1.7em;
+	font-size: 1.25em;
 
 	@include tools.for-small-desktop-up {
-		font-size: 2em;
+		font-size: 1.5em;
 	}
 }
 
@@ -66,10 +66,10 @@ h3 {
 // h4
 .h4,
 %font-h4 {
-	font-size: 1.5em;
+	font-size: 1.125rem;
 
 	@include tools.for-small-desktop-up {
-		font-size: 1.6em;
+		font-size: 1.25rem;
 	}
 }
 
@@ -80,7 +80,7 @@ h4 {
 // h5
 .h5,
 %font-h5 {
-	font-size: 1.1em;
+	font-size: 1rem;
 
 	@include tools.for-small-desktop-up {
 		font-size: 1.2em;

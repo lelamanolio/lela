@@ -1,0 +1,86 @@
+@use "../00-settings/typography" as typography;
+@use "../00-settings/spacing" as spacing;
+@use "../01-tools/_tools" as tools;
+
+.c-work-exp {
+	& + & {
+		padding-top: spacing.$space-l;
+	}
+}
+
+.c-work-exp__header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	border-bottom: 2px solid;
+	border-color: var(--color-border);
+	padding-bottom: spacing.$space-s;
+
+	h2 {
+		margin-bottom: 0;
+	}
+}
+
+.c-work-exp__period {
+	font-size: typography.$font-size-xs;
+}
+
+.c-work-exp__roles {
+	padding-top: spacing.$space-s;
+}
+
+.c-work-exp__role {
+	& + & {
+		padding-top: spacing.$space-m;
+	}
+}
+
+.c-work-exp__role-header {
+	h3 {
+		color: var(--color-accent);
+		margin-bottom: 0;
+	}
+}
+
+.c-work-exp__role-period {
+	font-size: typography.$font-size-xs;
+}
+
+.c-work-exp__description {
+	margin-top: spacing.$space-m;
+}
+
+.c-work-exp__skills {
+	@include tools.list-reset;
+
+	display: flex;
+	flex-wrap: wrap;
+	gap: spacing.$space-xs;
+
+	li {
+		color: var(--color-accent);
+		background-color: var(--color-side-background);
+		padding: spacing.$space-xxs spacing.$space-xs;
+		border-radius: spacing.$space-xxs;
+		font-size: typography.$font-size-s;
+	}
+}
+
+.c-work-exps__footer {
+	border-top: 2px solid var(--color-border);
+	padding-top: spacing.$space-m;
+	margin-top: spacing.$space-m;
+
+	p {
+		margin: 0;
+		font-size: typography.$font-size-xs;
+		display: flex;
+		flex-wrap: wrap;
+		gap: spacing.$space-xxs;
+		align-items: center;
+
+		svg {
+			width: typography.$font-size-xs;
+		}
+	}
+}

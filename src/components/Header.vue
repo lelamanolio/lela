@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, watch } from "vue";
+import { ref, onMounted, onUnmounted, watch } from "vue";
 
 defineProps({
 	projects: {
@@ -11,6 +11,10 @@ defineProps({
 const navigation = ref("home");
 const isCollapsed = ref(false);
 const isProjectsOpen = ref(false);
+const isLiveStory = ref(false);
+const isPazienti = ref(false);
+const isModo = ref(false);
+const isF1Consulting = ref(false);
 const isLanguages = ref(true);
 const isFrameworks = ref(false);
 const isLibraries = ref(false);
@@ -18,18 +22,60 @@ const isStyling = ref(false);
 const isDevTools = ref(false);
 const isDesign = ref(false);
 const currentPath = ref("");
+const currentHash = ref("");
+
+const updateHash = () => {
+	currentHash.value = window.location.hash;
+};
 
 onMounted(() => {
 	currentPath.value = window.location.pathname.replace(/\/+$/, "") || "/";
+	currentHash.value = window.location.hash;
+	if (currentPath.value.startsWith("/work")) {
+		navigation.value = "work";
+		if (currentHash.value.includes("pazienti")) {
+			isPazienti.value = true;
+		} else if (currentHash.value.includes("modo")) {
+			isModo.value = true;
+		} else if (currentHash.value.includes("f1")) {
+			isF1Consulting.value = true;
+		} else {
+			isLiveStory.value = true;
+		}
+	}
 	isProjectsOpen.value = currentPath.value.startsWith("/projects");
+	window.addEventListener("hashchange", updateHash);
 });
 
-const isActive = (url) =>
-	currentPath.value !== "" &&
-	currentPath.value === (url.replace(/\/+$/, "") || "/");
+onUnmounted(() => {
+	window.removeEventListener("hashchange", updateHash);
+});
+
+const isActive = (url) => {
+	if (currentPath.value === "") return false;
+	const [path, hash] = url.split("#");
+	if (currentPath.value !== (path.replace(/\/+$/, "") || "/")) return false;
+	return !hash || currentHash.value === `#${hash}`;
+};
 
 const toggleProjects = () => {
 	isProjectsOpen.value = !isProjectsOpen.value;
+};
+
+const toggleLiveStory = () => {
+	isLiveStory.value = !isLiveStory.value;
+};
+
+const togglePazienti = () => {
+	isPazienti.value = !isPazienti.value;
+};
+
+const toggleModo = () => {
+	isModo.value = !isModo.value;
+};
+
+const toggleF1Consulting = () => {
+	isF1Consulting.value = !isF1Consulting.value;
 };
 
 const toggleLanguages = () => {
@@ -1092,7 +1138,198 @@ watch(isCollapsed, (collapsed) => {
 						<span class="c-header__logo">lela.codes</span>
 						<span class="c-header__category">work experience</span>
 					</div>
-					<nav class="c-header__nav c-header__nav--content">ciao</nav>
+					<nav class="c-header__nav c-header__nav--content">
+						<ul class="c-accordion">
+							<li
+								class="c-accordion__item c-accordion__item--group"
+								:class="{ 'c-accordion__item--open': isLiveStory }"
+								@click="toggleLiveStory"
+							>
+								<svg
+									class="c-accordion__chevron"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 25 24"
+								>
+									<path
+										fill="currentColor"
+										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
+									/>
+								</svg>
+								Live Story
+							</li>
+							<ul class="c-accordion c-accordion--sub" v-show="isLiveStory">
+								<li
+									class="c-accordion__item"
+									:class="{
+										'c-accordion__item--active': isActive('/work#ls-tech-lead'),
+									}"
+								>
+									<a href="/work#ls-tech-lead">
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											fill="none"
+											viewBox="0 0 25 24"
+										>
+											<path
+												fill="currentColor"
+												d="M10.079 7.53a.75.75 0 0 0-1.06-1.06l-5 5a.75.75 0 0 0 0 1.06l5 5a.75.75 0 1 0 1.06-1.06L5.609 12zM15.019 7.53a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 0 1-1.06-1.06l4.47-4.47z"
+											/>
+										</svg>
+										FE Tech Lead
+									</a>
+								</li>
+								<li
+									class="c-accordion__item"
+									:class="{
+										'c-accordion__item--active': isActive(
+											'/work#ls-frontend-dev',
+										),
+									}"
+								>
+									<a href="/work#ls-frontend-dev">
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											fill="none"
+											viewBox="0 0 25 24"
+										>
+											<path
+												fill="currentColor"
+												d="M10.079 7.53a.75.75 0 0 0-1.06-1.06l-5 5a.75.75 0 0 0 0 1.06l5 5a.75.75 0 1 0 1.06-1.06L5.609 12zM15.019 7.53a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 0 1-1.06-1.06l4.47-4.47z"
+											/>
+										</svg>
+										FE Dev
+									</a>
+								</li>
+							</ul>
+							<li
+								class="c-accordion__item c-accordion__item--group"
+								:class="{ 'c-accordion__item--open': isPazienti }"
+								@click="togglePazienti"
+							>
+								<svg
+									class="c-accordion__chevron"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 25 24"
+								>
+									<path
+										fill="currentColor"
+										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
+									/>
+								</svg>
+								Pazienti.it
+							</li>
+							<ul class="c-accordion c-accordion--sub" v-show="isPazienti">
+								<li
+									class="c-accordion__item"
+									:class="{
+										'c-accordion__item--active': isActive(
+											'/work#pazienti-frontend-dev',
+										),
+									}"
+								>
+									<a href="/work#pazienti-frontend-dev">
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											fill="none"
+											viewBox="0 0 25 24"
+										>
+											<path
+												fill="currentColor"
+												d="M10.079 7.53a.75.75 0 0 0-1.06-1.06l-5 5a.75.75 0 0 0 0 1.06l5 5a.75.75 0 1 0 1.06-1.06L5.609 12zM15.019 7.53a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 0 1-1.06-1.06l4.47-4.47z"
+											/>
+										</svg>
+										FE Dev
+									</a>
+								</li>
+							</ul>
+							<li
+								class="c-accordion__item c-accordion__item--group"
+								:class="{ 'c-accordion__item--open': isModo }"
+								@click="toggleModo"
+							>
+								<svg
+									class="c-accordion__chevron"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 25 24"
+								>
+									<path
+										fill="currentColor"
+										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
+									/>
+								</svg>
+								Modo
+							</li>
+							<ul class="c-accordion c-accordion--sub" v-show="isModo">
+								<li
+									class="c-accordion__item"
+									:class="{
+										'c-accordion__item--active': isActive(
+											'/work#modo-frontend-dev',
+										),
+									}"
+								>
+									<a href="/work#modo-frontend-dev">
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											fill="none"
+											viewBox="0 0 25 24"
+										>
+											<path
+												fill="currentColor"
+												d="M10.079 7.53a.75.75 0 0 0-1.06-1.06l-5 5a.75.75 0 0 0 0 1.06l5 5a.75.75 0 1 0 1.06-1.06L5.609 12zM15.019 7.53a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 0 1-1.06-1.06l4.47-4.47z"
+											/>
+										</svg>
+										FE Dev
+									</a>
+								</li>
+							</ul>
+							<li
+								class="c-accordion__item c-accordion__item--group"
+								:class="{ 'c-accordion__item--open': isF1Consulting }"
+								@click="toggleF1Consulting"
+							>
+								<svg
+									class="c-accordion__chevron"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 25 24"
+								>
+									<path
+										fill="currentColor"
+										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
+									/>
+								</svg>
+								F1 Consulting
+							</li>
+							<ul class="c-accordion c-accordion--sub" v-show="isF1Consulting">
+								<li
+									class="c-accordion__item"
+									:class="{
+										'c-accordion__item--active': isActive(
+											'/work#f1-frontend-dev',
+										),
+									}"
+								>
+									<a href="/work#f1-frontend-dev">
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											fill="none"
+											viewBox="0 0 25 24"
+										>
+											<path
+												fill="currentColor"
+												d="M10.079 7.53a.75.75 0 0 0-1.06-1.06l-5 5a.75.75 0 0 0 0 1.06l5 5a.75.75 0 1 0 1.06-1.06L5.609 12zM15.019 7.53a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 0 1-1.06-1.06l4.47-4.47z"
+											/>
+										</svg>
+										FE Dev
+									</a>
+								</li>
+							</ul>
+						</ul>
+					</nav>
 				</template>
 
 				<template v-if="navigation === 'social'">
@@ -1136,6 +1373,7 @@ watch(isCollapsed, (collapsed) => {
 								<a
 									target="_blank"
 									href="https://www.linkedin.com/in/micaela-manolio-b89881172"
+									rel="noopener noreferrer"
 								>
 									<svg
 										xmlns="http://www.w3.org/2000/svg"
