@@ -3,16 +3,21 @@
 @use "../00-settings/_spacing" as spacing;
 
 .c-footer {
-	margin-top: auto;
-	width: 100%;
-	text-align: center;
-	padding-bottom: spacing.$space-xs;
-	grid-column: 1 / -1;
-	font-size: typography.$font-size-xs;
-	display: flex;
-	justify-content: space-between;
+	display: none;
 
-	p {
-		margin: 0;
+	@include tools.for-tablet-up {
+		display: block;
+		margin-top: auto;
+		width: 100%;
+		text-align: center;
+		padding-bottom: spacing.$space-xs;
+		grid-column: 1 / -1;
+		font-size: typography.$font-size-xs;
+		display: flex;
+		justify-content: space-between;
+
+		p {
+			margin: 0;
+		}
 	}
 }

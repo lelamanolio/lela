@@ -8,10 +8,15 @@
 .o-main {
 	display: grid;
 	padding: spacing.$space-s;
-	padding-bottom: 0;
-	grid-template-columns: 240px 1fr;
+	grid-template-columns: 1fr;
+	grid-template-rows: minmax(0, 1fr) auto;
 	gap: spacing.$space-s;
-	grid-template-rows: minmax(0, 1fr) 29px;
+
+	@include tools.for-tablet-up {
+		padding-bottom: 0;
+		grid-template-columns: 240px 1fr;
+		grid-template-rows: minmax(0, 1fr) 29px;
+	}
 
 	@include tools.for-small-desktop-up {
 		grid-template-columns: 280px 1fr;
@@ -19,5 +24,7 @@
 }
 
 .o-main--collapsed {
-	grid-template-columns: auto 1fr;
+	@include tools.for-tablet-up {
+		grid-template-columns: auto 1fr;
+	}
 }
