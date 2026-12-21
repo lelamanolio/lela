@@ -74,13 +74,16 @@
 	p {
 		margin: 0;
 		font-size: typography.$font-size-xs;
-		display: flex;
-		flex-wrap: wrap;
-		gap: spacing.$space-xxs;
-		align-items: center;
 
 		svg {
 			width: typography.$font-size-xs;
+			display: inline-flex;
+			margin-right: spacing.$space-xs;
+			vertical-align: middle;
+		}
+
+		a {
+			margin-left: spacing.$space-xs;
 		}
 	}
 }
