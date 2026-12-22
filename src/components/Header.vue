@@ -44,6 +44,9 @@ onMounted(() => {
 		}
 	}
 	isProjectsOpen.value = currentPath.value.startsWith("/projects");
+	if (window.matchMedia("(max-width: 767px)").matches) {
+		isCollapsed.value = true;
+	}
 	window.addEventListener("hashchange", updateHash);
 });
 
