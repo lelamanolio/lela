@@ -1,19 +1,37 @@
 @use "../01-tools/_tools" as tools;
 
 .c-intro {
-	display: flex;
-	flex-direction: column-reverse;
-	align-items: center;
-	gap: 2em;
-	margin-block: 1.5em;
+	h2 {
+		margin-top: 3rem;
+	}
 
-	@include tools.for-small-desktop-up {
-		flex-direction: row;
-		margin-block-start: 3em;
-		margin-block-end: 0;
+	ul {
+		@include tools.list-reset;
+
+		@include tools.for-tablet-up {
+			padding-left: 0.8rem;
+		}
+	}
+
+	li {
+		margin-top: 0.5rem;
 	}
 }
 
-.c-intro__portrait {
-	width: 20em;
+.c-intro__header {
+	padding-top: 3rem;
+	display: flex;
+	flex-direction: column-reverse;
+	align-items: center;
+	margin-bottom: 1.2rem;
+
+	@include tools.for-tablet-up {
+		flex-direction: row;
+		justify-content: space-between;
+	}
+
+	h1 {
+		margin-top: auto;
+		margin-bottom: 0;
+	}
 }
