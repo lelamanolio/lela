@@ -1,59 +1,83 @@
 ---
-import Base from '../../layouts/Base.astro';
-import MainHeading from '../../components/MainHeading.astro';
+import Base from "../../layouts/Base.astro";
+import MainHeading from "../../components/MainHeading.astro";
 const pageTitle = "Uses";
 ---
+
 <Base title={pageTitle}>
 	<MainHeading title="Uses" />
 
-	<h2>Hardware 💻</h2>
-	<ul>
-		<li>Laptop: Macbook Pro 14''
-			<ul>
-				<li>Chip Apple M1 Pro (2021)</li>
-				<li>CPU 8-core</li>
-				<li>GPU 14-core</li>
-				<li>RAM 16 GB</li>
-				<li>512 GB SSD</li>
-			</ul>
-		</li>
-		<li>Tower PC Win 11:
-			<ul>
-				<li>AMD Ryzen 7 7800X3D</li>
-				<li>Gigabyte WINDFORCE OC GeForce RTX 4070 SUPER 12 GB</li>
-				<li>RAM 32 GB</li>
-				<li>Samsung 990 Pro M.2-2280 2 TB + 1 TB</li>
-			</ul>
-		</li>
-		<li>Monitor: BenQ EX351R 35'' Ultra WQHD</li>
-		<li>Mouse: Apple Magic Trackpad / Logitech G G305</li>
-		<li>Keyboard: Logitech G G713 with <a href="https://www.kiiboom.com/products/kiiboom-x-cosydiaries-rainy-froggy-day-keycap-set">KiiBOOM X Cosydiaries keycap set</a></li>
-		<li>Headphones: Sony WH-CH720N</li>
-		<li>Mic: Hyperx Solocast</li>
-		<li>Tablet: iPad Air 2022 (5th gen)</li>
-		<li>Phone: Google Pixel 10 Pro</li>
-		<li>Smartwatch: Huawei Watch FIT 4</li>
-		<li>E-reader: Kindle (2022)</li>
-	</ul>
+	<p>A little peek into my setup and the tings I use on a daily basis.</p>
 
-	<hr>
+	<h2>Hardware 💻</h2>
+	<div class="c-hardware">
+		<dl class="c-hardware__computers">
+			<dt>Laptop</dt>
+			<dd class="c-hardware__model">MacBook Pro 14''</dd>
+			<dd>Apple M1 Pro (2021)</dd>
+			<dd>8-core CPU | 14-core GPU</dd>
+			<dd>16 GB RAM | 512 GB SSD</dd>
+		</dl>
+		<dl class="c-hardware__computers">
+			<dt>Desktop</dt>
+			<dd class="c-hardware__model">Custom PC, Windows 11</dd>
+			<dd>AMD Ryzen 7 7800X3D</dd>
+			<dd>Gigabyte WINDFORCE OC GeForce RTX 4070 SUPER 12 GB</dd>
+			<dd>32 GB RAM | 3 TB SSD</dd>
+		</dl>
+	</div>
+
+	<h3>Desk setup</h3>
+
+	<dl class="c-hardware__setup">
+		<dt>Monitor</dt>
+		<dd>BenQ EX351R 35'' Ultra WQHD</dd>
+		<dt>Mouse</dt>
+		<dd>Logitech G G305</dd>
+		<dt>Keyboard</dt>
+		<dd>
+			YUNZII B98 PRO with{" "}
+			<a href="https://www.kiiboom.com/products/kiiboom-x-cosydiaries-rainy-froggy-day-keycap-set">
+				KiiBOOM X Cosydiaries keycap set
+			</a>
+		</dd>
+		<dt>Headphones</dt>
+		<dd>Sony WH-CH720N</dd>
+		<dt>Mic</dt>
+		<dd>Hyperx Solocast</dd>
+		<dt>Tablet</dt>
+		<dd>iPad Air 2022 (5th gen)</dd>
+		<dt>Phone</dt>
+		<dd>Google Pixel 10 Pro</dd>
+		<dt>Smartwatch</dt>
+		<dd>Garmin Vivoactive 5</dd>
+		<dt>E-reader</dt>
+		<dd>Kindle (2022)</dd>
+	</dl>
 
 	<h2>Software 💿</h2>
-	<ul>
-		<li>Editor: Cursor</li>
-		<li>Terminal: iTerm2
-			<ul>
-				<li>Shell: zsh + oh-my-zsh</li>
-				<li>Zsh theme: <a href="https://spaceship-prompt.sh/">spaceship</a></li>
-			</ul>
-		</li>
-		<li>Browser: Brave (for personal use) / Firefox Nightly (for programming)</li>
-		<li>Design/prototyping: Figma / Procreate</li>
-		<li>Notes: Notion</li>
-		<li>Calendar: Notion Calendar</li>
-		<li>Music: Spotify</li>
-		<li>Email: Spark</li>
-		<li>Launcher: Alfred</li>
-		<li>Password manager: 1Password</li>
-	</ul>
+	<dl class="c-hardware__setup">
+		<dt>Editor</dt>
+		<dd>VS Code Insiders</dd>
+		<dt>Terminal</dt>
+		<dd>
+			iTerm2 - zsh + oh-my-zsh & <a href="https://spaceship-prompt.sh/">spaceship</a> theme
+		</dd>
+		<dt>Browser</dt>
+		<dd>Brave (for personal use) / Firefox Nightly (for programming)</dd>
+		<dt>Design</dt>
+		<dd>Figma / Procreate</dd>
+		<dt>Notes</dt>
+		<dd>Notion & Obsidian</dd>
+		<dt>Calendar</dt>
+		<dd>Google Calendar</dd>
+		<dt>Music</dt>
+		<dd>Spotify</dd>
+		<dt>Email</dt>
+		<dd>Spark</dd>
+		<dt>Launcher</dt>
+		<dd>Alfred</dd>
+		<dt>Passwords</dt>
+		<dd>1Password</dd>
+	</dl>
 </Base>
