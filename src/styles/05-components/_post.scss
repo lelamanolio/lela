@@ -1,0 +1,32 @@
+@use "../00-settings/_spacing" as spacing;
+@use "../00-settings/typography" as typography;
+@use "../01-tools/_tools" as tools;
+
+.c-post {
+	line-height: 1.7;
+
+	h1 {
+		margin-bottom: 0;
+	}
+}
+
+.c-post__meta {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: spacing.$space-xs;
+	margin: 0 0 spacing.$space-m;
+}
+
+.c-post__info {
+	margin: 0;
+	color: var(--color-light);
+	font-size: typography.$font-size-s;
+}
+
+.c-post__body {
+	@include tools.for-tablet-up {
+		padding: spacing.$space-m;
+	}
+}

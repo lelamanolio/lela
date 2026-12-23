@@ -1,0 +1,57 @@
+---
+const { frontmatter, content, file, url } = Astro.props;
+import Base from './Base.astro';
+import MainHeading from '../components/MainHeading.astro';
+import { getTranslations } from '../utils/blog.js';
+
+const lang = frontmatter.lang || 'en';
+const translations = frontmatter.translationKey ? await getTranslations(frontmatter.translationKey) : [];
+
+const canonical = new URL(url || Astro.url.pathname, Astro.site).href;
+const hreflang = translations.map((translation) => ({
+	lang: translation.lang,
+	url: new URL(translation.url, Astro.site).href
+}));
+const en = translations.find((translation) => translation.lang === 'en');
+if (en) hreflang.push({ lang: 'x-default', url: new URL(en.url, Astro.site).href });
+
+const locale = lang === 'it' ? 'it-IT' : 'en-GB';
+const date = frontmatter.pubDate
+	? new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }).format(
+			new Date(frontmatter.pubDate)
+		)
+	: null;
+
+const raw = typeof content === 'string' ? content : (await import('node:fs')).readFileSync(file, 'utf-8').replace(/^---\n[\s\S]*?\n---\n/, '');
+const words = raw ? raw.trim().split(/\s+/).length : 0;
+const readingTime = Math.max(1, Math.round(words / 200));
+const readingLabel = lang === 'it' ? `${readingTime} min di lettura` : `${readingTime} min read`;
+---
+<Base title={frontmatter.title} lang={lang} description={frontmatter.description} canonical={canonical} hreflang={hreflang}>
+	<article class="c-post">
+		<MainHeading title={frontmatter.title} />
+
+		<div class="c-post__meta">
+			{date && <p class="c-post__info">{date} · {readingLabel}</p>}
+
+			{translations.length > 1 && (
+				<nav class="c-lang-switch">
+					{translations.map((translation) => (
+						<a
+							href={translation.url}
+							class:list={['c-lang-switch__link', { 'c-lang-switch__link--active': translation.lang === lang }]}
+						>
+							{translation.lang.toUpperCase()}
+						</a>
+					))}
+				</nav>
+			)}
+		</div>
+
+		<hr>
+
+		<div class="c-post__body">
+			<slot />
+		</div>
+	</article>
+</Base>

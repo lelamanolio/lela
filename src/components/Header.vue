@@ -6,11 +6,16 @@ defineProps({
 		type: Array,
 		default: () => [],
 	},
+	posts: {
+		type: Array,
+		default: () => [],
+	},
 });
 
 const navigation = ref("home");
 const isCollapsed = ref(false);
 const isProjectsOpen = ref(false);
+const isBlogOpen = ref(false);
 const isLiveStory = ref(false);
 const isPazienti = ref(false);
 const isModo = ref(false);
@@ -43,7 +48,12 @@ onMounted(() => {
 			isLiveStory.value = true;
 		}
 	}
-	isProjectsOpen.value = currentPath.value.startsWith("/projects");
+	isProjectsOpen.value =
+		currentPath.value.startsWith("/projects") ||
+		sessionStorage.getItem("explorer-projects-open") === "true";
+	isBlogOpen.value =
+		currentPath.value.startsWith("/blog") ||
+		sessionStorage.getItem("explorer-blog-open") === "true";
 	if (window.matchMedia("(max-width: 767px)").matches) {
 		isCollapsed.value = true;
 	}
@@ -63,6 +73,24 @@ const isActive = (url) => {
 
 const toggleProjects = () => {
 	isProjectsOpen.value = !isProjectsOpen.value;
+	sessionStorage.setItem("explorer-projects-open", isProjectsOpen.value);
+};
+
+const toggleBlog = () => {
+	isBlogOpen.value = !isBlogOpen.value;
+	sessionStorage.setItem("explorer-blog-open", isBlogOpen.value);
+};
+
+const isPostActive = (post) => {
+	return [post.url, ...(post.translations || [])].some(
+		(url) => (url.replace(/\/+$/, "") || "/") === currentPath.value,
+	);
+};
+
+const labelTitle = (e) => {
+	const label = e.target.closest && e.target.closest(".c-accordion__label");
+	if (!label) return;
+	label.title = label.scrollWidth > label.clientWidth ? label.textContent : "";
 };
 
 const toggleLiveStory = () => {
@@ -120,7 +148,11 @@ watch(isCollapsed, (collapsed) => {
 </script>
 
 <template>
-	<header class="c-header" :class="{ 'c-header--collapsed': isCollapsed }">
+	<header
+		class="c-header"
+		:class="{ 'c-header--collapsed': isCollapsed }"
+		@mouseover="labelTitle"
+	>
 		<nav class="c-header__nav c-header__nav--main">
 			<ul class="c-header__list">
 				<li
@@ -239,7 +271,7 @@ watch(isCollapsed, (collapsed) => {
 											clip-rule="evenodd"
 										/>
 									</svg>
-									README.md
+									<span class="c-accordion__label">README.md</span>
 								</a>
 							</li>
 							<li
@@ -263,7 +295,7 @@ watch(isCollapsed, (collapsed) => {
 											clip-rule="evenodd"
 										/>
 									</svg>
-									USES.md
+									<span class="c-accordion__label">USES.md</span>
 								</a>
 							</li>
 							<li
@@ -282,7 +314,7 @@ watch(isCollapsed, (collapsed) => {
 										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
 									/>
 								</svg>
-								Projects
+								<span class="c-accordion__label">Projects</span>
 							</li>
 							<ul class="c-accordion c-accordion--sub" v-show="isProjectsOpen">
 								<li
@@ -304,7 +336,49 @@ watch(isCollapsed, (collapsed) => {
 												d="M10.079 7.53a.75.75 0 0 0-1.06-1.06l-5 5a.75.75 0 0 0 0 1.06l5 5a.75.75 0 1 0 1.06-1.06L5.609 12zM15.019 7.53a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 0 1-1.06-1.06l4.47-4.47z"
 											/>
 										</svg>
-										{{ project.title }}
+										<span class="c-accordion__label">{{ project.title }}</span>
+									</a>
+								</li>
+							</ul>
+							<li
+								class="c-accordion__item c-accordion__item--group"
+								:class="{ 'c-accordion__item--open': isBlogOpen }"
+								@click="toggleBlog"
+							>
+								<svg
+									class="c-accordion__chevron"
+									xmlns="http://www.w3.org/2000/svg"
+									fill="none"
+									viewBox="0 0 25 24"
+								>
+									<path
+										fill="currentColor"
+										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
+									/>
+								</svg>
+								<span class="c-accordion__label">Blog</span>
+							</li>
+							<ul class="c-accordion c-accordion--sub" v-show="isBlogOpen">
+								<li
+									class="c-accordion__item"
+									:class="{
+										'c-accordion__item--active': isPostActive(post),
+									}"
+									v-for="post in posts"
+									:key="post.url"
+								>
+									<a :href="post.url">
+										<svg
+											xmlns="http://www.w3.org/2000/svg"
+											fill="none"
+											viewBox="0 0 24 24"
+										>
+											<path
+												fill="currentColor"
+												d="M6.247 3.25a2.25 2.25 0 0 0-2.25 2.25v8.174q-.196.267-.308.59l-1.212 3.5a2.25 2.25 0 0 0 2.126 2.986H19.39a2.25 2.25 0 0 0 2.126-2.986l-1.211-3.5a2.3 2.3 0 0 0-.308-.59V5.5a2.25 2.25 0 0 0-2.25-2.25zm11.932 11a.75.75 0 0 1 .708.505l1.212 3.5a.75.75 0 0 1-.709.995H4.603a.75.75 0 0 1-.708-.995l1.211-3.5a.75.75 0 0 1 .709-.505zm.318-1.5h-13V5.5a.75.75 0 0 1 .75-.75h11.5a.75.75 0 0 1 .75.75z"
+											/>
+										</svg>
+										<span class="c-accordion__label">{{ post.title }}</span>
 									</a>
 								</li>
 							</ul>
@@ -335,7 +409,7 @@ watch(isCollapsed, (collapsed) => {
 										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
 									/>
 								</svg>
-								Languages
+								<span class="c-accordion__label">Languages</span>
 							</li>
 							<ul class="c-accordion c-accordion--sub" v-show="isLanguages">
 								<li class="c-accordion__item">
@@ -345,7 +419,7 @@ watch(isCollapsed, (collapsed) => {
 											d="M423.2 492.19c12.69 20.72 29.2 35.95 58.4 35.95 24.53 0 40.2-12.26 40.2-29.2 0-20.3-16.1-27.49-43.1-39.3l-14.8-6.35c-42.72-18.2-71.1-41-71.1-89.2 0-44.4 33.83-78.2 86.7-78.2 37.64 0 64.7 13.1 84.2 47.4l-46.1 29.6c-10.15-18.2-21.1-25.37-38.1-25.37-17.34 0-28.33 11-28.33 25.37 0 17.76 11 24.95 36.4 35.95l14.8 6.34c50.3 21.57 78.7 43.56 78.7 93 0 53.3-41.87 82.5-98.1 82.5-54.98 0-90.5-26.2-107.88-60.54zm-209.13 5.13c9.3 16.5 17.76 30.45 38.1 30.45 19.45 0 31.72-7.61 31.72-37.2v-201.3h59.2v202.1c0 61.3-35.94 89.2-88.4 89.2-47.4 0-74.85-24.53-88.81-54.075z"
 										/>
 									</svg>
-									JavaScript
+									<span class="c-accordion__label">JavaScript</span>
 								</li>
 								<li class="c-accordion__item">
 									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
@@ -367,7 +441,7 @@ watch(isCollapsed, (collapsed) => {
 											d="M369.6 176.3H255.8v45.4h109.6m-4.1 46.5H255.8v45.4h56l-5.3 59-50.7 13.6v47.2l93-25.8"
 										/>
 									</svg>
-									HTML5
+									<span class="c-accordion__label">HTML5</span>
 								</li>
 								<li class="c-accordion__item">
 									<svg
@@ -389,7 +463,7 @@ watch(isCollapsed, (collapsed) => {
 											d="M358.1 920c-64.23-.06-103.86-36.23-103.1-102.79V648.82c0-33.74 9.88-59.4 29.64-76.96 35.49-34.19 117.83-36.27 152.59.52 21.42 18.89 29.5 57.48 27.58 93.49h-73.72c.56-14.15-.19-35.58-8.51-43.65-10.81-14.63-39.36-12.91-46.91 2.32-4.64 8.26-6.96 20.49-6.96 36.67v146.18c0 30.65 10.65 46.15 31.96 46.49 9.96 0 17.53-3.62 22.68-10.85 7.19-8.58 8.31-27.58 7.73-41.32h73.72c5.04 70.07-36.32 119.16-106.71 118.29Zm234.04 0c-71.17.98-103.01-49.66-101.04-118.29h69.59c-1.93 29.92 8.35 57.17 32.99 55.27 10.99 0 18.73-3.44 23.2-10.33 8.5-12.59 10.09-48.95-2.06-63.02-8.49-13.55-39.03-25.51-55.16-33.57-23.03-11.02-39.61-24.1-49.75-39.26-22.87-33.64-20.75-107.48 11.34-137.4 31.18-36.92 112.61-38.62 143.82-.77 19.25 19.51 27.66 57.9 26.03 93.23h-67.02c.57-14.52-.8-37.95-6.44-46.49-3.95-7.23-11.43-10.85-22.42-10.85-19.59 0-29.38 11.71-29.38 35.12.21 24.86 9.9 35.06 32.48 45.45 29.24 11.36 66.42 30.76 79.9 54.24 40.2 71.54 12.62 180.82-86.09 176.65Zm224.76 0c-71.17.98-103.01-49.66-101.04-118.29h69.59c-1.93 29.92 8.35 57.17 32.99 55.27 10.99 0 18.73-3.44 23.2-10.33 8.5-12.59 10.09-48.95-2.06-63.02-8.49-13.55-39.03-25.51-55.16-33.57-23.03-11.02-39.61-24.1-49.75-39.26-22.87-33.64-20.75-107.48 11.34-137.4 31.18-36.92 112.61-38.62 143.82-.77 19.25 19.51 27.66 57.9 26.03 93.23h-67.02c.57-14.52-.8-37.95-6.44-46.49-3.95-7.23-11.43-10.85-22.42-10.85-19.59 0-29.38 11.71-29.38 35.12.21 24.86 9.9 35.06 32.48 45.45 29.24 11.36 66.42 30.76 79.9 54.24 40.2 71.54 12.62 180.82-86.09 176.65Z"
 										/>
 									</svg>
-									CSS
+									<span class="c-accordion__label">CSS</span>
 								</li>
 							</ul>
 							<li
@@ -408,7 +482,7 @@ watch(isCollapsed, (collapsed) => {
 										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
 									/>
 								</svg>
-								Frameworks
+								<span class="c-accordion__label">Frameworks</span>
 							</li>
 							<ul class="c-accordion c-accordion--sub" v-show="isFrameworks">
 								<li class="c-accordion__item">
@@ -425,7 +499,7 @@ watch(isCollapsed, (collapsed) => {
 											d="m161.096.001-30.224 52.35L100.647.002H52.346l78.526 136.01L209.398.001z"
 										/>
 									</svg>
-									Vue.js
+									<span class="c-accordion__label">Vue.js</span>
 								</li>
 								<li class="c-accordion__item">
 									<svg
@@ -438,7 +512,7 @@ watch(isCollapsed, (collapsed) => {
 											d="M27.59 91.137c-4.834-4.42-6.246-13.704-4.232-20.43 3.492 4.241 8.33 5.584 13.342 6.343 7.737 1.17 15.336.732 22.523-2.804.822-.405 1.582-.943 2.48-1.489.675 1.957.85 3.932.615 5.943-.573 4.896-3.01 8.678-6.885 11.545-1.55 1.147-3.19 2.172-4.79 3.253-4.917 3.323-6.247 7.22-4.4 12.888.044.139.084.277.183.614-2.51-1.124-4.344-2.76-5.742-4.911-1.475-2.27-2.177-4.78-2.214-7.498-.019-1.322-.019-2.656-.197-3.96-.434-3.178-1.926-4.601-4.737-4.683-2.884-.084-5.166 1.699-5.771 4.507-.046.216-.113.429-.18.68zM0 69.587s14.314-6.973 28.668-6.973L39.49 29.12c.405-1.62 1.588-2.72 2.924-2.72s2.518 1.1 2.924 2.72L56.16 62.614c17 0 28.668 6.973 28.668 6.973S60.514 3.352 60.467 3.219C59.769 1.261 58.591 0 57.003 0H27.827c-1.588 0-2.718 1.261-3.464 3.22C24.311 3.35 0 69.586 0 69.586"
 										/>
 									</svg>
-									Astro
+									<span class="c-accordion__label">Astro</span>
 								</li>
 							</ul>
 							<li
@@ -457,7 +531,7 @@ watch(isCollapsed, (collapsed) => {
 										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
 									/>
 								</svg>
-								Libraries
+								<span class="c-accordion__label">Libraries</span>
 							</li>
 							<ul class="c-accordion c-accordion--sub" v-show="isLibraries">
 								<li class="c-accordion__item">
@@ -588,7 +662,7 @@ watch(isCollapsed, (collapsed) => {
 											</g>
 										</g>
 									</svg>
-									Pinia
+									<span class="c-accordion__label">Pinia</span>
 								</li>
 								<li class="c-accordion__item">
 									<svg
@@ -604,7 +678,7 @@ watch(isCollapsed, (collapsed) => {
 											d="m161.096.001-30.224 52.35L100.647.002H52.346l78.526 136.01L209.398.001z"
 										/>
 									</svg>
-									Vue Router
+									<span class="c-accordion__label">Vue Router</span>
 								</li>
 								<li class="c-accordion__item">
 									<svg
@@ -621,7 +695,7 @@ watch(isCollapsed, (collapsed) => {
 											d="M22.892.25v12.606c0 6.016-4.876 10.894-10.892 10.894S1.108 18.872 1.108 12.856V.25H5.62v12.606a6.38 6.38 0 0 0 12.758 0V.25z"
 										/>
 									</svg>
-									VueUse
+									<span class="c-accordion__label">VueUse</span>
 								</li>
 								<li class="c-accordion__item">
 									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
@@ -630,7 +704,7 @@ watch(isCollapsed, (collapsed) => {
 											d="m34 43.978 27.38-22.913.038 91.495-9.32 7.74-.153-76.091zM96.962 82.323l-27.38 22.912-.038-91.495L78.863 6l.154 76.091z"
 										/>
 									</svg>
-									Axios
+									<span class="c-accordion__label">Axios</span>
 								</li>
 							</ul>
 							<li
@@ -649,7 +723,7 @@ watch(isCollapsed, (collapsed) => {
 										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
 									/>
 								</svg>
-								Styling
+								<span class="c-accordion__label">Styling</span>
 							</li>
 							<ul class="c-accordion c-accordion--sub" v-show="isStyling">
 								<li class="c-accordion__item">
@@ -663,7 +737,7 @@ watch(isCollapsed, (collapsed) => {
 											d="M471.4 236c-19.1.1-35.7 4.7-49.6 11.5-5.1-10.1-10.2-19.1-11.1-25.7-1-7.7-2.2-12.4-1-21.6s6.6-22.3 6.5-23.3-1.2-5.7-12.2-5.8-20.5 2.1-21.6 5-3.2 9.5-4.6 16.3c-1.9 10-22 45.7-33.5 64.4-3.7-7.3-6.9-13.7-7.6-18.8-1-7.7-2.2-12.4-1-21.6s6.6-22.3 6.5-23.3-1.2-5.7-12.2-5.8-20.5 2.1-21.6 5-2.3 9.7-4.6 16.3-29 66.2-36 81.6c-3.6 7.9-6.7 14.2-8.9 18.5 0 0-.1.3-.4.8-1.9 3.7-3 5.7-3 5.7v.1c-1.5 2.7-3.1 5.2-3.9 5.2-.6 0-1.7-7.2.2-17 4-20.7 13.5-52.9 13.4-54 0-.6 1.8-6.2-6.2-9.1-7.8-2.9-10.6 1.9-11.3 1.9s-1.2 1.7-1.2 1.7 8.7-36.2-16.6-36.2c-15.8 0-37.6 17.3-48.4 32.9-6.8 3.7-21.3 11.6-36.8 20.1-5.9 3.3-12 6.6-17.7 9.7-.4-.4-.8-.9-1.2-1.3-30.6-32.7-87.2-55.8-84.8-99.7.9-16 6.4-58 108.7-109 84.2-41.5 151.2-30 162.8-4.5 16.6 36.4-35.9 104-122.9 113.8-33.2 3.7-50.6-9.1-55-13.9-4.6-5-5.3-5.3-7-4.3-2.8 1.5-1 6 0 8.6 2.6 6.8 13.3 18.8 31.4 24.7 16 5.2 54.9 8.1 102-10.1 52.7-20.4 93.9-77.1 81.8-124.6C330.7 2 250.7-13.9 175 13 130 29 81.2 54.2 46.1 87 4.4 126-2.2 159.9.5 174.1c9.7 50.4 79.2 83.2 107 107.5-1.4.8-2.7 1.5-3.8 2.1-13.9 6.9-66.9 34.6-80.1 63.9-15 33.2 2.4 57 13.9 60.2 35.7 9.9 72.4-7.9 92.1-37.3s17.3-67.6 8.2-85.1c-.1-.2-.2-.4-.4-.6 3.6-2.1 7.3-4.3 10.9-6.4 7.1-4.2 14.1-8.1 20.1-11.3-3.4 9.3-5.9 20.4-7.1 36.4-1.5 18.8 6.2 43.2 16.3 52.8 4.5 4.2 9.8 4.3 13.2 4.3 11.8 0 17.1-9.8 23-21.4 7.2-14.2 13.7-30.7 13.7-30.7s-8.1 44.6 13.9 44.6c8 0 16.1-10.4 19.7-15.7v.1s.2-.3.6-1c.8-1.3 1.3-2.1 1.3-2.1v-.2c3.2-5.6 10.4-18.3 21.1-39.4 13.8-27.2 27.1-61.2 27.1-61.2s1.2 8.3 5.3 22.1c2.4 8.1 7.4 17 11.4 25.6-3.2 4.5-5.2 7-5.2 7l.1.1c-2.6 3.4-5.4 7.1-8.5 10.7-10.9 13-23.9 27.9-25.7 32.2-2.1 5.1-1.6 8.8 2.4 11.8 2.9 2.2 8.1 2.5 13.4 2.2 9.8-.7 16.7-3.1 20.1-4.6 5.3-1.9 11.5-4.8 17.3-9.1 10.7-7.9 17.2-19.2 16.6-34.1-.3-8.2-3-16.4-6.3-24.1 1-1.4 1.9-2.8 2.9-4.2 16.9-24.7 30-51.8 30-51.8s1.2 8.3 5.3 22.1c2 7 6.1 14.6 9.7 22-15.9 12.9-25.7 27.9-29.2 37.7-6.3 18.2-1.4 26.4 7.9 28.3 4.2.9 10.2-1.1 14.6-3 5.6-1.8 12.2-4.9 18.5-9.5 10.7-7.9 21-18.9 20.4-33.8-.3-6.8-2.1-13.5-4.6-20 13.5-5.6 30.9-8.7 53.1-6.1 47.6 5.6 57 35.3 55.2 47.8s-11.8 19.3-15.1 21.4-4.4 2.8-4.1 4.3c.4 2.2 2 2.1 4.8 1.7 3.9-.7 25-10.1 25.9-33.1 1.5-29.4-26.5-61.5-76-61.2M104.2 359.8C88.4 377 66.4 383.5 56.9 378c-10.2-5.9-6.2-31.3 13.2-49.5 11.8-11.1 27-21.4 37.1-27.7 2.3-1.4 5.7-3.4 9.8-5.9.7-.4 1.1-.6 1.1-.6l2.4-1.5c7.1 26 .3 48.9-16.3 67m115-78.2c-5.5 13.4-17 47.7-24 45.8-6-1.6-9.7-27.6-1.2-53.3 4.3-12.9 13.4-28.3 18.7-34.3 8.6-9.6 18.1-12.8 20.4-8.9 2.9 5.1-10.5 42.3-13.9 50.7m94.9 45.4c-2.3 1.2-4.5 2-5.5 1.4-.7-.4 1-2 1-2s11.9-12.8 16.6-18.6c2.7-3.4 5.9-7.4 9.3-11.9v1.3c0 15.3-14.8 25.6-21.4 29.8m73.2-16.7c-1.7-1.2-1.4-5.2 4.3-17.7 2.2-4.9 7.4-13.1 16.3-21 1 3.2 1.7 6.3 1.6 9.2-.1 19.3-13.9 26.5-22.2 29.5"
 										/>
 									</svg>
-									Sass / SCSS
+									<span class="c-accordion__label">Sass / SCSS</span>
 								</li>
 								<li class="c-accordion__item">
 									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 408">
@@ -735,7 +809,7 @@ watch(isCollapsed, (collapsed) => {
 											filter="url(#bootstrap-c)"
 										/>
 									</svg>
-									Bootstrap
+									<span class="c-accordion__label">Bootstrap</span>
 								</li>
 							</ul>
 							<li
@@ -754,7 +828,7 @@ watch(isCollapsed, (collapsed) => {
 										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
 									/>
 								</svg>
-								Dev tools
+								<span class="c-accordion__label">Dev tools</span>
 							</li>
 							<ul class="c-accordion c-accordion--sub" v-show="isDevTools">
 								<li class="c-accordion__item">
@@ -867,7 +941,7 @@ watch(isCollapsed, (collapsed) => {
 											</filter>
 										</defs>
 									</svg>
-									VS Code
+									<span class="c-accordion__label">VS Code</span>
 								</li>
 								<li class="c-accordion__item">
 									<svg
@@ -880,7 +954,7 @@ watch(isCollapsed, (collapsed) => {
 											d="M92.71 44.408 52.591 4.291a5.92 5.92 0 0 0-8.369 0l-8.33 8.332L46.459 23.19a7.02 7.02 0 0 1 7.229 1.685 7.03 7.03 0 0 1 1.67 7.275l10.186 10.185a7.03 7.03 0 0 1 7.275 1.671 7.043 7.043 0 0 1-9.961 9.958 7.04 7.04 0 0 1-1.531-7.658l-9.5-9.499v24.997a7.042 7.042 0 1 1-8.096 11.291 7.042 7.042 0 0 1 2.307-11.496v-25.23a7.041 7.041 0 0 1-3.823-9.235L31.798 16.715 4.288 44.222a5.92 5.92 0 0 0 0 8.371l40.121 40.118a5.92 5.92 0 0 0 8.369 0L92.71 52.779a5.92 5.92 0 0 0 0-8.371"
 										/>
 									</svg>
-									Git
+									<span class="c-accordion__label">Git</span>
 								</li>
 								<li class="c-accordion__item">
 									<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 7">
@@ -893,7 +967,7 @@ watch(isCollapsed, (collapsed) => {
 											d="M1 5h2V2h1v3h1V1H1zM6 1v5h2V5h2V1zm3 3H8V2h1zM11 1v4h2V2h1v3h1V2h1v3h1V1z"
 										/>
 									</svg>
-									npm
+									<span class="c-accordion__label">npm</span>
 								</li>
 								<li class="c-accordion__item">
 									<svg
@@ -926,7 +1000,7 @@ watch(isCollapsed, (collapsed) => {
 											style="fill: url(#bitbucket-a)"
 										/>
 									</svg>
-									Bitbucket
+									<span class="c-accordion__label">Bitbucket</span>
 								</li>
 								<li class="c-accordion__item">
 									<svg
@@ -941,7 +1015,7 @@ watch(isCollapsed, (collapsed) => {
 											clip-rule="evenodd"
 										/>
 									</svg>
-									GitHub
+									<span class="c-accordion__label">GitHub</span>
 								</li>
 							</ul>
 							<li
@@ -960,7 +1034,7 @@ watch(isCollapsed, (collapsed) => {
 										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
 									/>
 								</svg>
-								Design
+								<span class="c-accordion__label">Design</span>
 							</li>
 							<ul class="c-accordion c-accordion--sub" v-show="isDesign">
 								<li class="c-accordion__item">
@@ -986,7 +1060,7 @@ watch(isCollapsed, (collapsed) => {
 											style="fill: #1abcfe"
 										/>
 									</svg>
-									Figma
+									<span class="c-accordion__label">Figma</span>
 								</li>
 								<li class="c-accordion__item">
 									<svg
@@ -1129,7 +1203,7 @@ watch(isCollapsed, (collapsed) => {
 											style="fill: url(#procreate-g)"
 										/>
 									</svg>
-									Proreate
+									<span class="c-accordion__label">Proreate</span>
 								</li>
 							</ul>
 						</ul>
@@ -1159,7 +1233,7 @@ watch(isCollapsed, (collapsed) => {
 										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
 									/>
 								</svg>
-								Live Story
+								<span class="c-accordion__label">Live Story</span>
 							</li>
 							<ul class="c-accordion c-accordion--sub" v-show="isLiveStory">
 								<li
@@ -1179,7 +1253,7 @@ watch(isCollapsed, (collapsed) => {
 												d="M10.079 7.53a.75.75 0 0 0-1.06-1.06l-5 5a.75.75 0 0 0 0 1.06l5 5a.75.75 0 1 0 1.06-1.06L5.609 12zM15.019 7.53a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 0 1-1.06-1.06l4.47-4.47z"
 											/>
 										</svg>
-										FE Tech Lead
+										<span class="c-accordion__label">FE Tech Lead</span>
 									</a>
 								</li>
 								<li
@@ -1201,7 +1275,7 @@ watch(isCollapsed, (collapsed) => {
 												d="M10.079 7.53a.75.75 0 0 0-1.06-1.06l-5 5a.75.75 0 0 0 0 1.06l5 5a.75.75 0 1 0 1.06-1.06L5.609 12zM15.019 7.53a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 0 1-1.06-1.06l4.47-4.47z"
 											/>
 										</svg>
-										FE Dev
+										<span class="c-accordion__label">FE Dev</span>
 									</a>
 								</li>
 							</ul>
@@ -1221,7 +1295,7 @@ watch(isCollapsed, (collapsed) => {
 										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
 									/>
 								</svg>
-								Pazienti.it
+								<span class="c-accordion__label">Pazienti.it</span>
 							</li>
 							<ul class="c-accordion c-accordion--sub" v-show="isPazienti">
 								<li
@@ -1243,7 +1317,7 @@ watch(isCollapsed, (collapsed) => {
 												d="M10.079 7.53a.75.75 0 0 0-1.06-1.06l-5 5a.75.75 0 0 0 0 1.06l5 5a.75.75 0 1 0 1.06-1.06L5.609 12zM15.019 7.53a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 0 1-1.06-1.06l4.47-4.47z"
 											/>
 										</svg>
-										FE Dev
+										<span class="c-accordion__label">FE Dev</span>
 									</a>
 								</li>
 							</ul>
@@ -1263,7 +1337,7 @@ watch(isCollapsed, (collapsed) => {
 										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
 									/>
 								</svg>
-								Modo
+								<span class="c-accordion__label">Modo</span>
 							</li>
 							<ul class="c-accordion c-accordion--sub" v-show="isModo">
 								<li
@@ -1285,7 +1359,7 @@ watch(isCollapsed, (collapsed) => {
 												d="M10.079 7.53a.75.75 0 0 0-1.06-1.06l-5 5a.75.75 0 0 0 0 1.06l5 5a.75.75 0 1 0 1.06-1.06L5.609 12zM15.019 7.53a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 0 1-1.06-1.06l4.47-4.47z"
 											/>
 										</svg>
-										FE Dev
+										<span class="c-accordion__label">FE Dev</span>
 									</a>
 								</li>
 							</ul>
@@ -1305,7 +1379,7 @@ watch(isCollapsed, (collapsed) => {
 										d="M5.548 9.095a.75.75 0 0 1 1.06 0l5.72 5.72 5.72-5.72a.75.75 0 0 1 1.06 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0l-6.25-6.25a.75.75 0 0 1 0-1.06"
 									/>
 								</svg>
-								F1 Consulting
+								<span class="c-accordion__label">F1 Consulting</span>
 							</li>
 							<ul class="c-accordion c-accordion--sub" v-show="isF1Consulting">
 								<li
@@ -1327,7 +1401,7 @@ watch(isCollapsed, (collapsed) => {
 												d="M10.079 7.53a.75.75 0 0 0-1.06-1.06l-5 5a.75.75 0 0 0 0 1.06l5 5a.75.75 0 1 0 1.06-1.06L5.609 12zM15.019 7.53a.75.75 0 1 1 1.06-1.06l5 5a.75.75 0 0 1 0 1.06l-5 5a.75.75 0 0 1-1.06-1.06l4.47-4.47z"
 											/>
 										</svg>
-										FE Dev
+										<span class="c-accordion__label">FE Dev</span>
 									</a>
 								</li>
 							</ul>
@@ -1354,7 +1428,7 @@ watch(isCollapsed, (collapsed) => {
 											d="M12 2.249c-5.484 0-10 4.452-10 10 0 4.387 2.871 8.13 6.871 9.484.516.097.677-.226.677-.452s0-.87-.032-1.742c-2.774.645-3.355-1.355-3.355-1.355-.451-1.129-1.129-1.451-1.129-1.451-.903-.645.033-.645.033-.645 1 .032 1.548 1.032 1.548 1.032.87 1.548 2.355 1.097 2.903.806.097-.645.355-1.096.645-1.354-2.193-.226-4.548-1.097-4.548-4.904 0-1.096.42-1.967 1.032-2.645-.097-.226-.451-1.258.097-2.645 0 0 .87-.258 2.774 1.032a9.3 9.3 0 0 1 2.516-.355c.871 0 1.742.097 2.516.355 1.904-1.258 2.742-1.032 2.742-1.032.549 1.355.226 2.42.097 2.645.645.678 1.032 1.58 1.032 2.645 0 3.807-2.355 4.678-4.548 4.904.355.322.677.967.677 1.87 0 1.355-.032 2.42-.032 2.742 0 .259.194.549.678.452C19.129 20.314 22 16.604 22 12.185c-.032-5.484-4.516-9.936-10-9.936"
 										/>
 									</svg>
-									GitHub
+									<span class="c-accordion__label">GitHub</span>
 								</a>
 							</li>
 							<li class="c-accordion__item">
@@ -1369,7 +1443,7 @@ watch(isCollapsed, (collapsed) => {
 											d="m21.66 8.264-9.18-6.12a.88.88 0 0 0-.966 0l-9.146 6.12c-.225.129-.354.451-.354.676v6.087c0 .258.129.548.354.741l9.147 6.087a.88.88 0 0 0 .966 0l9.146-6.087c.226-.129.355-.45.355-.74V8.94c.032-.257-.097-.547-.323-.676m-8.793-3.8 6.731 4.509-3.06 1.996-3.703-2.512c.032 0 .032-3.993.032-3.993m-1.707 0v3.993L7.424 10.97 4.43 8.973zM3.753 10.55 5.878 12l-2.125 1.45zm7.407 8.985-6.73-4.509 2.994-1.996 3.736 2.512zm.87-5.475L8.97 12l3.06-2.061L15.09 12zm.837 5.475v-3.993l3.736-2.512 2.995 1.996zm7.407-6.087L18.15 12l2.125-1.45z"
 										/>
 									</svg>
-									Codepen
+									<span class="c-accordion__label">Codepen</span>
 								</a>
 							</li>
 							<li class="c-accordion__item">
@@ -1388,7 +1462,7 @@ watch(isCollapsed, (collapsed) => {
 											d="M19.707 3H4.347c-.725 0-1.306.58-1.306 1.306v15.388c0 .696.58 1.306 1.306 1.306h15.3c.726 0 1.307-.58 1.307-1.306V4.277C21.013 3.581 20.432 3 19.707 3M8.354 18.3H5.713V9.735h2.642zM7.019 8.545a1.53 1.53 0 0 1-1.538-1.539c0-.841.696-1.538 1.538-1.538s1.54.697 1.54 1.538-.64 1.54-1.54 1.54M18.371 18.3h-2.642v-4.152c0-.987-.029-2.293-1.393-2.293-1.394 0-1.597 1.103-1.597 2.206V18.3h-2.642V9.735h2.584v1.19h.029c.377-.696 1.22-1.393 2.526-1.393 2.7 0 3.193 1.742 3.193 4.123V18.3z"
 										/>
 									</svg>
-									LinkedIn
+									<span class="c-accordion__label">LinkedIn</span>
 								</a>
 							</li>
 						</ul>

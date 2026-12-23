@@ -99,6 +99,7 @@
 		max-height: initial;
 		overflow: visible;
 		flex-grow: 1;
+		min-width: 0;
 	}
 }
 
@@ -112,6 +113,7 @@
 	border: 1px solid var(--color-border);
 	border-bottom: 0;
 	border-radius: spacing.$space-xs spacing.$space-xs 0 0;
+	min-width: 0;
 
 	@include tools.for-tablet-up {
 		height: 100%;

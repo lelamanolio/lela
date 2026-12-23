@@ -1,0 +1,34 @@
+@use "../00-settings/_spacing" as spacing;
+@use "../00-settings/typography" as typography;
+
+.c-lang-switch {
+	display: flex;
+	gap: spacing.$space-xs;
+}
+
+.c-lang-switch__link {
+	border: 0;
+	box-shadow: none;
+	text-transform: uppercase;
+	letter-spacing: 0.2em;
+	font-size: typography.$font-size-s;
+	transition: none;
+	padding-inline: spacing.$space-xxs;
+	border-radius: spacing.$space-xs;
+
+	&:hover {
+		background-color: var(--color-accent);
+		color: var(--color-background);
+		box-shadow: none;
+	}
+}
+
+.c-lang-switch__link--active {
+	background-color: var(--color-accent);
+	color: var(--color-background);
+
+	&:hover {
+		color: var(--color-background);
+		box-shadow: none;
+	}
+}

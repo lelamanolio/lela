@@ -19,7 +19,7 @@ No sign-up, no payments, no features you didn't ask for. You open it, you set a 
 
 It also plays ambient sounds, reminds you to drink water, and has two frogs in it.  
 Because why not — frogs are underrated and the app should be nice to look at, not just functional.
-<br><br>
+<br>
 
 <a href="https://github.com/lelamanolio/frogodoro/releases/download/v1.1.0/frogodoro-1.1.0.dmg" class="c-button" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download-icon lucide-download"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> macOS</a>
 <a href="https://github.com/lelamanolio/frogodoro/releases/download/v1.1.0/frogodoro-1.1.0.exe" class="c-button" download><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-download-icon lucide-download"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg> Windows</a>

@@ -4,10 +4,12 @@ import '../styles/style.scss';
 
 import Header from '../components/Header.vue';
 import Footer from '../components/Footer.astro';
+import { getNavPosts } from '../utils/blog.js';
 
 const projects = Object.values(import.meta.glob('../pages/projects/*.md', { eager: true })).map(
 	(project: any) => ({ title: project.frontmatter.title, url: project.url })
 );
+const posts = await getNavPosts();
 
 ---
 <!DOCTYPE html>
@@ -35,7 +37,7 @@ const projects = Object.values(import.meta.glob('../pages/projects/*.md', { eage
 	<link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
 </head>
 <body class="o-main o-post">
-	<Header client:load projects={projects} />
+	<Header client:load projects={projects} posts={posts} />
 
 	<main class="o-container">
 		<slot />

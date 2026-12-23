@@ -47,6 +47,7 @@ a {
 
 strong {
 	font-weight: settings.$font-weight-bold;
+	color: var(--color-accent);
 }
 
 em {
@@ -55,13 +56,6 @@ em {
 
 hr {
 	border-color: var(--color-accent);
-	// to replace with my new assets
-	// &::before {
-	// 	content: url(/divider.svg);
-	// 	display: block;
-	// 	width: 100%;
-	// 	text-align: center;
-	// }
 }
 
 p {
