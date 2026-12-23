@@ -143,6 +143,6 @@
 .c-header__nav--content {
 	@include tools.for-tablet-up {
 		height: 95%;
-		overflow: scroll;
+		overflow: auto;
 	}
 }
